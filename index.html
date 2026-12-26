@@ -1,137 +1,1336 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UNI Awards 2026 | boipelo.uni</title>
-<meta name="description" content="UNI Awards 2026: celebrating the people who support boipelo.uni.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#000;--card:#000;--gold:#fff;--text:#fff;--muted:#bbb}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.5}
-main,header,footer{max-width:720px;margin:auto;padding:24px 20px}
-header{padding-top:64px}
-h1{font-size:clamp(3.5rem,17vw,8rem);line-height:.9;font-weight:800;color:var(--gold)}
-header p{margin-top:20px;font-size:1.15rem;max-width:30rem}
-.btn{display:block;margin-top:10px;border:0;cursor:pointer;font:800 1rem inherit;font-family:inherit;background:var(--gold);color:var(--bg);padding:12px 22px;border-radius:40px;font-weight:800;text-decoration:none}
-details{background:var(--card);margin-bottom:12px;border:1px solid #fff;border-radius:14px;border-left:8px solid var(--gold)}
-summary{cursor:pointer;padding:20px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:2rem;color:var(--gold)}
-details[open] summary::after{content:"−"}
-h2{font-size:1.4rem}
-summary span{display:block;color:var(--muted);font-size:.95rem}
-ul{list-style:none;padding:0 20px 20px}
-li{padding:12px 0;border-top:1px solid #ffffff22;font-size:1.15rem}
-li.win{color:var(--gold);font-weight:800}
-li.win::before{content:"★ "}
-footer{color:var(--muted);padding-bottom:48px}
-button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DISCRETE | The Art of Being Seen Without Being Loud</title>
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <!-- FONTS — preconnect must come before the stylesheet -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- PRELOAD first hero image -->
+<link rel="preload" as="image" href="images/hero1.webp" fetchpriority="high">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style id="storefront-additions">
+/* =====================================================================
+   STOREFRONT ADDITIONS — all new classes are prefixed sf- so they never
+   collide with css/styles.css. Colours inherit from the page where possible.
+   ===================================================================== */
+
+/* ---------- shared ---------- */
+.sf-wrap{padding:clamp(48px,7vw,96px) clamp(16px,4vw,48px)}
+.sf-btn{display:inline-block;padding:14px 28px;border:1px solid currentColor;background:transparent;color:inherit;font:700 12px 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
+.sf-btn:hover{background:#fff;color:#000}
+.sf-linklike{background:none;border:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;cursor:pointer}
+.sf-wrap a:focus-visible,.sf-wrap button:focus-visible,.sf-footer-extra a:focus-visible,.sf-footer-extra button:focus-visible,
+.sf-cookie button:focus-visible,.sf-wish-panel button:focus-visible,.sf-cookie-panel button:focus-visible{outline:2px solid #ff3b5c;outline-offset:3px}
+
+/* ---------- account dropdown (appended to body, positioned by JS) ---------- */
+.sf-account-dropdown{position:fixed;z-index:1500;min-width:180px;padding:8px 0;background:#0a0a0a;color:#fff;border:1px solid rgba(255,255,255,.18);display:none}
+.sf-account-dropdown.open{display:block}
+.sf-account-dropdown a{display:block;padding:11px 18px;color:#fff;text-decoration:none;font:400 12px/1 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.sf-account-dropdown a:hover,.sf-account-dropdown a:focus-visible{background:rgba(255,255,255,.1)}
+
+/* ---------- wishlist: nav icon, heart buttons, drawer ---------- */
+.sf-wish-link{position:relative}
+.sf-wish-badge{position:absolute;top:-7px;right:-9px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#fff;color:#000;border:1px solid #000;font:700 10px/14px 'Space Mono',monospace;text-align:center;pointer-events:none}
+.sf-wish-badge:empty{display:none}
+.sf-wish-btn{position:absolute;top:10px;right:10px;z-index:6;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .2s,background .2s}
+.sf-wish-btn:hover{transform:scale(1.1);background:rgba(0,0,0,.85)}
+.sf-wish-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sf-wish-btn.is-active svg{fill:#ff3b5c;stroke:#ff3b5c}
+
+.sf-wish-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.sf-wish-overlay.open{opacity:1;visibility:visible}
+.sf-wish-panel{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);display:flex;flex-direction:column;background:#0a0a0a;color:#fff;transform:translateX(100%);transition:transform .35s ease}
+.sf-wish-overlay.open .sf-wish-panel{transform:none}
+.sf-wish-head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid rgba(255,255,255,.15)}
+.sf-wish-head h4{margin:0;font:400 28px 'Bebas Neue',sans-serif;letter-spacing:.08em}
+.sf-wish-close{background:none;border:0;color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.sf-wish-list{flex:1;overflow-y:auto;padding:8px 24px}
+.sf-wish-empty{margin:32px 0;font:400 13px/1.7 'Space Mono',monospace;opacity:.7}
+.sf-wish-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.sf-wish-row img{width:64px;height:80px;object-fit:cover;background:#1a1a1a}
+.sf-wish-info{flex:1;display:flex;flex-direction:column;gap:6px;font:400 12px/1.4 'Space Mono',monospace}
+.sf-wish-info a{color:#fff;text-decoration:none}
+.sf-wish-info a:hover{text-decoration:underline}
+.sf-wish-info span{opacity:.7}
+.sf-wish-remove{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;opacity:.6}
+.sf-wish-remove:hover{opacity:1}
+.sf-wish-foot{padding:16px 24px;border-top:1px solid rgba(255,255,255,.15);font:400 11px/1.6 'Space Mono',monospace;letter-spacing:.08em;opacity:.7}
+
+/* jump-to-product target highlight */
+.product-card{scroll-margin-top:110px}
+.product-card:target{outline:2px solid #ff3b5c;outline-offset:8px}
+
+/* ---------- category grid ---------- */
+.sf-cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sf-cat-card{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#111;color:#fff;text-decoration:none}
+.sf-cat-card img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25);transition:transform .6s ease,filter .6s ease}
+.sf-cat-card:hover img,.sf-cat-card:focus-visible img{transform:scale(1.06);filter:none}
+.sf-cat-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.78))}
+.sf-cat-label{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;font:400 clamp(24px,3vw,38px)/1 'Bebas Neue',sans-serif;letter-spacing:.06em}
+.sf-cat-label small{font:400 11px 'Space Mono',monospace;letter-spacing:.14em}
+
+/* ---------- new arrivals ---------- */
+.sf-na-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sf-na-card{display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none}
+.sf-na-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:#111}
+.sf-na-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.sf-na-card:hover .sf-na-img img{transform:scale(1.05)}
+.sf-na-tag{position:absolute;top:10px;left:10px;padding:4px 9px;background:#fff;color:#000;font:700 10px 'Space Mono',monospace;letter-spacing:.14em}
+.sf-na-meta{display:flex;justify-content:space-between;gap:12px;font:400 12px/1.5 'Space Mono',monospace;letter-spacing:.04em}
+.sf-na-cta{font:700 11px 'Space Mono',monospace;letter-spacing:.16em;text-decoration:underline}
+
+/* ---------- promo banner ---------- */
+.sf-promo{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:32px;margin:0 clamp(16px,4vw,48px);padding:clamp(32px,5vw,64px);background:#f2f2f2;color:#0a0a0a}
+.sf-promo-kicker{font:700 11px 'Space Mono',monospace;letter-spacing:.2em}
+.sf-promo h3{margin:10px 0 14px;font:400 clamp(40px,7vw,96px)/.92 'Bebas Neue',sans-serif;letter-spacing:.03em}
+.sf-promo p{margin:0 0 22px;max-width:46ch;font:400 13px/1.7 'Space Mono',monospace}
+.sf-promo .sf-btn:hover{background:#0a0a0a;color:#fff}
+.sf-promo-art{display:flex;gap:12px}
+.sf-promo-art img{flex:1;min-width:0;aspect-ratio:3/4;object-fit:cover}
+
+/* ---------- trust badges ---------- */
+.sf-trust{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid rgba(128,128,128,.35);border-bottom:1px solid rgba(128,128,128,.35)}
+.sf-trust-item{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.sf-trust-item svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sf-trust-item strong{font:400 22px 'Bebas Neue',sans-serif;letter-spacing:.08em}
+.sf-trust-item span{font:400 12px/1.6 'Space Mono',monospace;opacity:.75}
+
+/* ---------- reviews ---------- */
+.sf-reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sf-review{display:flex;flex-direction:column;gap:14px;padding:24px;border:1px solid rgba(128,128,128,.35)}
+.sf-review--placeholder{border-style:dashed}
+.sf-stars{display:flex;gap:3px;color:#f5b301}
+.sf-stars svg{width:16px;height:16px;fill:currentColor}
+.sf-review blockquote{margin:0;font:400 13px/1.8 'Space Mono',monospace}
+.sf-review cite{font:700 11px 'Space Mono',monospace;letter-spacing:.14em;font-style:normal}
+.sf-review-flag{font:400 10px 'Space Mono',monospace;letter-spacing:.12em;opacity:.55}
+
+/* ---------- studio & events ---------- */
+.sf-studio{text-align:center;border-top:1px solid rgba(128,128,128,.35)}
+.sf-studio p{max-width:56ch;margin:0 auto 26px;font:400 13px/1.8 'Space Mono',monospace;opacity:.85}
+.sf-studio-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* ---------- newsletter incentive ---------- */
+.sf-incentive{margin:0 0 18px;text-align:center;font:400 clamp(22px,3vw,34px)/1.1 'Bebas Neue',sans-serif;letter-spacing:.1em}
+.sf-incentive small{display:block;margin-top:6px;font:400 11px 'Space Mono',monospace;letter-spacing:.12em;opacity:.7}
+
+/* ---------- footer ---------- */
+.footer-grid{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:40px}
+.sf-footer-extra{display:flex;flex-direction:column;gap:18px;padding:28px 0 8px;margin-top:28px;border-top:1px solid rgba(128,128,128,.3)}
+.sf-payments{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.sf-pay-label{margin-right:6px;font:400 11px 'Space Mono',monospace;letter-spacing:.16em;opacity:.65}
+.sf-pay{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid rgba(128,128,128,.45);border-radius:4px;font:700 11px 'Space Mono',monospace;letter-spacing:.1em}
+.sf-pay-visa{font-style:italic;font-size:13px;letter-spacing:.04em}
+.sf-pay svg{width:24px;height:16px}
+.sf-legal{display:flex;flex-wrap:wrap;gap:8px 24px;font:400 11px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.sf-legal a,.sf-legal button{color:inherit;opacity:.75;text-decoration:none}
+.sf-legal a:hover,.sf-legal button:hover{opacity:1;text-decoration:underline}
+.sf-legal button{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+
+/* ---------- cookie banner + settings ---------- */
+.sf-cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:3000;max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;background:#0a0a0a;color:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.sf-cookie[hidden]{display:none}
+.sf-cookie p{flex:1 1 320px;margin:0;font:400 12px/1.7 'Space Mono',monospace}
+.sf-cookie p a{color:#fff}
+.sf-cookie-actions{display:flex;flex-wrap:wrap;gap:8px}
+.sf-cookie button,.sf-cookie-panel button.sf-cbtn{padding:10px 16px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:700 11px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.sf-cookie button:hover,.sf-cookie-panel button.sf-cbtn:hover{background:rgba(255,255,255,.12)}
+.sf-cookie button.primary,.sf-cookie-panel button.primary{background:#fff;color:#000;border-color:#fff}
+.sf-cookie button.primary:hover,.sf-cookie-panel button.primary:hover{background:#ddd}
+
+.sf-cookie-modal{position:fixed;inset:0;z-index:3100;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.65);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.sf-cookie-modal.open{opacity:1;visibility:visible}
+.sf-cookie-panel{width:min(520px,100%);max-height:90vh;overflow-y:auto;padding:28px;background:#0a0a0a;color:#fff;border:1px solid rgba(255,255,255,.2)}
+.sf-cookie-panel h4{margin:0 0 6px;font:400 30px 'Bebas Neue',sans-serif;letter-spacing:.08em}
+.sf-cookie-panel>p{margin:0 0 18px;font:400 12px/1.7 'Space Mono',monospace;opacity:.75}
+.sf-cookie-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 0;border-top:1px solid rgba(255,255,255,.12)}
+.sf-cookie-row strong{display:block;margin-bottom:4px;font:700 12px 'Space Mono',monospace;letter-spacing:.1em}
+.sf-cookie-row span{font:400 11px/1.6 'Space Mono',monospace;opacity:.7}
+.sf-cookie-row input{width:20px;height:20px;margin-top:2px;accent-color:#fff;flex:none}
+.sf-cookie-panel-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:18px}
+
+/* ---------- responsive ---------- */
+@media(max-width:1000px){
+  .sf-trust{grid-template-columns:repeat(2,1fr)}
+  .sf-reviews-grid{grid-template-columns:1fr}
+  .sf-promo{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .sf-cat-grid,.sf-na-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1/-1}
+}
+@media(max-width:520px){
+  .footer-grid{grid-template-columns:1fr}
+  .sf-cookie-actions{width:100%}
+  .sf-cookie-actions button{flex:1}
+}
+
+    </style>
 </head>
 <body>
-<header>
-  <h1>UNI<br>Awards<br>2026</h1>
-  <p>A thank you from boipelo.uni to the people who showed up and supported the journey. 27 December 2026.</p>
-</header>
-<main id="list"></main>
-<footer>Hosted by boipelo.uni</footer>
+<!-- PAGE LOADER — must be first element in body -->
+<div id="pageLoader" class="page-loader">
+    <span class="loader-brand">DISCRETE</span>
+    <div class="loader-bar-track">
+        <div class="loader-bar-fill"></div>
+    </div>
+    <span class="loader-caption">The art of being seen without being loud.</span>
+</div>
 
-<script src="data.js"></script>
-<script>
-// ===== EDIT HERE =====
-const categories = [
-  {title:"Supporter of the Year", about:"The biggest supporter of 2026"},
-  {title:"Day One Award", about:"Here from the very beginning"},
-  {title:"Loyal Viewer", about:"Watches every upload"},
-  {title:"Top Commenter", about:"Always in the comments"},
-  {title:"Hype Person", about:"Shares and promotes the channel"},
-  {title:"Newcomer of the Year", about:"New this year and already showing love"},
-  {title:"Motivator Award", about:"Kept us going when it got tough"}
-];
-// =====================
+<!-- ANNOUNCEMENT BAR (HIGH-END INFINITE LOOP) -->
+<div class="announcement-bar">
+    <div class="marquee-track">
+        <p>🔔 NEW EVENTS COMING SOON &nbsp;|&nbsp; FREE SHIPPING OVER R1000 &nbsp;|&nbsp; WEBSITE OPEN 24HRS &nbsp;|&nbsp; 🔔 NEW EVENTS COMING SOON &nbsp;|&nbsp; FREE SHIPPING OVER R1000 &nbsp;|&nbsp; WEBSITE OPEN 24HRS &nbsp;|&nbsp;</p>
+        <!-- The second paragraph mirrors the first to create the optical illusion of an uninterrupted seam -->
+        <p aria-hidden="true">🔔 NEW EVENTS COMING SOON &nbsp;|&nbsp; FREE SHIPPING OVER R1000 &nbsp;|&nbsp; WEBSITE OPEN 24HRS &nbsp;|&nbsp; 🔔 NEW EVENTS COMING SOON &nbsp;|&nbsp; FREE SHIPPING OVER R1000 &nbsp;|&nbsp; WEBSITE OPEN 24HRS &nbsp;|&nbsp;</p>
+    </div>
+</div>
+    <!-- PREMIUM NAVIGATION -->
+<nav>
+    <div class="logo">
+        <img src="logo.png" alt="DISCRETE">
+    </div>
 
-async function certificate(name, award) {
-  const font = "'Bricolage Grotesque', sans-serif";
-  try { await Promise.all([document.fonts.load("800 100px " + font), document.fonts.load("500 50px " + font)]); } catch (e) {}
-  const cv = document.createElement("canvas");
-  cv.width = 2000; cv.height = 1414;
-  const x = cv.getContext("2d");
-  x.fillStyle = "#000"; x.fillRect(0, 0, 2000, 1414);
-  x.strokeStyle = "#fff";
-  x.lineWidth = 12; x.strokeRect(50, 50, 1900, 1314);
-  x.lineWidth = 3; x.strokeRect(80, 80, 1840, 1254);
-  x.fillStyle = "#fff"; x.textAlign = "center";
-  for (const [cx, cy] of [[80,80],[1920,80],[80,1334],[1920,1334]]) x.fillRect(cx - 22, cy - 22, 44, 44);
-  x.beginPath();
-  for (let i = 0; i < 10; i++) {
-    const r = i % 2 ? 18 : 42, t = -Math.PI / 2 + i * Math.PI / 5;
-    x.lineTo(1000 + r * Math.cos(t), 140 + r * Math.sin(t));
-  }
-  x.fill();
-  const line = (text, y, size, weight) => { x.font = weight + " " + size + "px " + font; x.fillText(text, 1000, y, 1700); };
-  line("UNI Awards 2026", 290, 130, 800);
-  line("Certificate of Achievement", 390, 55, 500);
-  line("Proudly presented to", 540, 45, 500);
-  line(name, 730, 150, 800);
-  x.fillRect(500, 780, 1000, 4);
-  line("Winner of", 900, 45, 500);
-  line(award, 1010, 85, 800);
-  line("Hosted by boipelo.uni", 1190, 45, 500);
-  line("27 December 2026", 1260, 38, 500);
-  const a = document.createElement("a");
-  a.href = cv.toDataURL("image/png");
-  a.download = "UNI Awards 2026 - " + award + " - " + name + ".png";
-  document.body.append(a); a.click(); a.remove();
-}
-const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text || ""; return e; };
-const HOST = new URLSearchParams(location.search).has("host");
-let data = typeof DATA === "object" ? DATA : {};
-if (HOST) try { data = JSON.parse(localStorage.getItem("uni")) || data; } catch (e) {}
-const save = () => { try { localStorage.setItem("uni", JSON.stringify(data)); } catch (e) {} };
-const list = document.getElementById("list");
-const button = (text, action) => { const b = el("button", text); b.className = "btn"; b.onclick = action; return b; };
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
 
-function render(openTitle) {
-  list.textContent = "";
-  for (const c of categories) {
-    const entry = data[c.title] || (data[c.title] = {nominees:[], winner:""});
-    const d = el("details"), s = el("summary"), box = el("div"), ul = el("ul");
-    d.open = c.title === openTitle || Boolean(entry.winner);
-    box.append(el("h2", c.title), el("span", entry.winner ? "Winner" : c.about));
-    s.append(box); d.append(s, ul); list.append(d);
-    const update = () => { save(); render(c.title); };
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="new-arrivals.html">NEW ARRIVALS</a></li>
+        <li><a href="t-shirts.html">T-SHIRTS</a></li>
+        <li><a href="tracksuits.html">TRACKSUITS</a></li>
+        <li><a href="accessories.html">ACCESSORIES</a></li>
+    </ul>
 
-    if (entry.winner) {
-      const li = el("li", entry.winner);
-      li.className = "win";
-      li.append(button("Download certificate", () => certificate(entry.winner, c.title)));
-      if (HOST) li.append(button("Undo winner", () => { entry.winner = ""; update(); }));
-      ul.append(li);
-      continue;
+    <div class="nav-meta">
+        <a href="#stores" title="Store Locator">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25s-7.5-4.108-7.5-11.25a7.5 7.5 0 1 1 15 0Z"/></svg>
+        </a>
+        <a href="account.html" title="Account">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+        </a>
+        <a href="#search" title="Search">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.602 10.602Z"/></svg>
+        </a>
+        <a href="#wishlist" title="Wishlist" aria-label="Wishlist" class="sf-wish-link">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+            <span id="sfWishBadge" class="sf-wish-badge" aria-live="polite"></span>
+        </a>
+        <a href="#cart" title="Shopping Cart" class="cart-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.116 60.116 0 0 0-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+            <span id="cart-count" class="cart-badge"></span>
+        </a>
+    </div>
+</nav>
+
+    <!-- HERO / LANDING REVELATION -->
+<section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-bg"></div>
+        <div class="hero-bg"></div>
+        <h1>DISCRETE</h1>
+        <p>The art of being seen without being loud.</p>
+        <button class="btn" onclick="document.getElementById('t-shirts').scrollIntoView({behavior: 'smooth'});">Enter The Studio</button>
+    </section>
+
+    <!-- BRAND MANIFESTO SECTION -->
+    <section class="manifesto" id="manifesto">
+        <h2>"True presence isn't about demanding attention. It's about commanding the room through effortless, silent confidence."</h2>
+        <span>Designed for the youth. Built in absolute silence.</span>
+    </section>
+
+    <!-- ========== SHOP BY CATEGORY ========== -->
+    <section class="products-section" id="categories">
+        <div class="section-header">
+            <h3>SHOP BY CATEGORY</h3>
+        </div>
+        <div class="sf-cat-grid">
+            <a class="sf-cat-card" href="new-arrivals.html">
+                <img src="images/hero1.webp" alt="New arrivals" loading="lazy">
+                <span class="sf-cat-label">NEW ARRIVALS <small>→</small></span>
+            </a>
+            <a class="sf-cat-card" href="t-shirts.html">
+                <img src="images/d01-black-front.webp" alt="T-shirts" loading="lazy">
+                <span class="sf-cat-label">T-SHIRTS <small>→</small></span>
+            </a>
+            <a class="sf-cat-card" href="tracksuits.html">
+                <img src="images/d06-black-front.webp" alt="Tracksuits" loading="lazy">
+                <span class="sf-cat-label">TRACKSUITS <small>→</small></span>
+            </a>
+            <a class="sf-cat-card" href="accessories.html">
+                <img src="images/dsc-5panel-black.webp" alt="Accessories" loading="lazy">
+                <span class="sf-cat-label">ACCESSORIES <small>→</small></span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ========== NEW ARRIVALS SHOWCASE ==========
+         Each card jumps to the full product card below, where size / quantity / Add to Cart live.
+         Swap the four items to whatever is newest. -->
+    <section class="products-section" id="new-arrivals">
+        <div class="section-header">
+            <h3>NEW ARRIVALS</h3>
+            <a href="new-arrivals.html" class="view-all-link">VIEW ALL →</a>
+        </div>
+        <div class="sf-na-grid">
+            <a class="sf-na-card" href="#product-d13">
+                <div class="sf-na-img"><img src="images/discrete-halo-tee-front.webp" alt="D13 Discrete Halo Tee" loading="lazy"><span class="sf-na-tag">NEW</span></div>
+                <div class="sf-na-meta"><span>D13 — Discrete Halo Tee</span><span>R400</span></div>
+                <span class="sf-na-cta">QUICK VIEW &amp; ADD →</span>
+            </a>
+            <a class="sf-na-card" href="#product-d12">
+                <div class="sf-na-img"><img src="images/dsc-5panel-black.webp" alt="D12 DSC 5 Panel Caps" loading="lazy"><span class="sf-na-tag">NEW</span></div>
+                <div class="sf-na-meta"><span>D12 — DSC 5 Panel Caps</span><span>R200</span></div>
+                <span class="sf-na-cta">QUICK VIEW &amp; ADD →</span>
+            </a>
+            <a class="sf-na-card" href="#product-d07">
+                <div class="sf-na-img"><img src="images/d07-front.webp" alt="D07 Discrete Eastside Tracksuit" loading="lazy"><span class="sf-na-tag">NEW</span></div>
+                <div class="sf-na-meta"><span>D07 — Discrete Eastside Tracksuit</span><span>R1000</span></div>
+                <span class="sf-na-cta">QUICK VIEW &amp; ADD →</span>
+            </a>
+            <a class="sf-na-card" href="#product-d09">
+                <div class="sf-na-img"><img src="images/discrete-skull-cap.webp" alt="D09 Discrete Skull Cap" loading="lazy"><span class="sf-na-tag">NEW</span></div>
+                <div class="sf-na-meta"><span>D09 — Discrete Skull Cap</span><span>R120</span></div>
+                <span class="sf-na-cta">QUICK VIEW &amp; ADD →</span>
+            </a>
+        </div>
+    </section>
+
+
+       <!-- ========== T-SHIRTS SECTION ========== -->
+    <section class="products-section" id="t-shirts">
+    <div class="section-header">
+        <h3>T-SHIRTS — R400</h3>
+        <a href="t-shirts.html" class="view-all-link">VIEW ALL →</a>
+    </div>
+
+    <div class="product-grid">
+    <!-- D01 -->
+<div class="product-card">
+
+    <!-- IMAGE GALLERY -->
+    <div class="product-image product-image--gallery">
+
+        <!-- BLACK -->
+     <img src="images/d01-black-front.webp" alt="D01 Black Front" class="is-active" data-color="black" fetchpriority="high">
+        <img src="images/d01-black-back.webp" alt="D01 Black Back"  data-color="black" loading="lazy">
+
+        <!-- WHITE -->
+       <img src="images/d01-white-front.webp" alt="D01 White Front" data-color="white" loading="lazy">
+        <img src="images/d01-white-back.webp" alt="D01 White Back"  data-color="white" loading="lazy">
+
+    </div>
+
+    <!-- SWATCHES -->
+    <div class="colour-swatches">
+        <button type="button" class="swatch active" data-color="black"
+            style="background:#111;"
+            title="Black" aria-label="Black"></button>
+
+        <button type="button" class="swatch" data-color="white"
+            style="background:#f5f5f5; border: 1px solid #aaa;"
+            title="White" aria-label="White"></button>
+    </div>
+
+    <!-- INFO -->
+    <div class="product-info">
+        <h3 class="product-title">D01 — Discrete Earth Guardian Tee</h3>
+        <span class="product-price">R400</span>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="product-actions">
+        <label for="size-d01" class="sr-only">Choose size</label>
+
+        <select id="size-d01" class="size-select">
+            <option value="" disabled selected>SIZE</option>
+            <option value="XS">XS</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+        </select>
+
+          <!-- ADD THIS -->
+    <div class="quantity-selector">
+        <button type="button" class="qty-btn qty-minus">−</button>
+        <span class="qty-value">1</span>
+        <button type="button" class="qty-btn qty-plus">+</button>
+    </div>
+
+        <button type="button" class="add-to-cart">
+            Add to Cart
+        </button>
+    </div>
+
+</div>
+
+    <!-- D02 -->
+<div class="product-card">
+
+    <!-- IMAGE GALLERY -->
+    <div class="product-image product-image--gallery">
+        <!-- White Variant (Default Active) -->
+        <img src="images/d02-front.webp" alt="D02 Archive Tee White" class="is-active" loading="lazy">
+        <!-- Black Variant -->
+        <img src="images/d02-back.webp" alt="D02 Archive Tee Black" loading="lazy">
+    </div>
+
+    <!-- INFO -->
+    <div class="product-info">
+        <h3 class="product-title">D02 — Discrete Archive Tee (Works Graphic)</h3>
+        <span class="product-price">R400</span>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="product-actions">
+        <!-- Color Swatches (White and Black) -->
+        <div class="colour-swatches" style="margin-bottom: 10px;">
+            <button class="swatch active" data-color="white" style="background:#f5f5f5; outline: 1px solid #ccc;" title="White"></button>
+            <button class="swatch" data-color="black" style="background:#111;" title="Black"></button>
+        </div>
+
+        <label for="size-d02" class="sr-only">Choose size</label>
+        <select id="size-d02" class="size-select">
+            <option value="" disabled selected>SIZE</option>
+            <option value="XS">XS</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+        </select>
+
+        <div class="quantity-selector">
+            <button type="button" class="qty-btn qty-minus">−</button>
+            <span class="qty-value">1</span>
+            <button type="button" class="qty-btn qty-plus">+</button>
+        </div>
+        <button type="button" class="add-to-cart">Add to Cart</button>
+    </div>
+
+</div>
+
+        <!-- D03 -->
+<div class="product-card">
+
+    <!-- IMAGE GALLERY -->
+    <div class="product-image product-image--gallery">
+
+        <!-- FRONT -->
+        <img src="images/d03-front.webp" alt="D03 Front" class="is-active" loading="lazy">
+           
+
+        <!-- BACK -->
+    <img src="images/d03-back.webp" alt="D03 Back" loading="lazy">
+
+    </div>
+<!-- INFO -->
+<div class="product-info">
+    <h3 class="product-title">D03 — Discrete Keyholder Tee</h3>
+    <span class="product-price">R400</span>
+</div>
+
+<!-- ACTIONS -->
+<div class="product-actions">
+    <label for="size-d03" class="sr-only">Choose size</label>
+    <select id="size-d03" class="size-select">
+        <option value="" disabled selected>SIZE</option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+        <option value="XXL">XXL</option>
+    </select>
+      <!-- ADD THIS -->
+    <div class="quantity-selector">
+        <button type="button" class="qty-btn qty-minus">−</button>
+        <span class="qty-value">1</span>
+        <button type="button" class="qty-btn qty-plus">+</button>
+    </div>
+    <button type="button" class="add-to-cart">Add to Cart</button>
+</div>
+
+</div>
+
+<!-- D13 -->
+<div class="product-card" id="product-d13">
+
+    <div class="product-image product-image--gallery">
+        <img src="images/discrete-halo-tee-front.webp" alt="Discrete Halo Tee Front" class="is-active">
+        <img src="images/discrete-halo-tee-back.webp" alt="Discrete Halo Tee Back" loading="lazy">
+    </div>
+
+    <div class="product-info">
+        <h3 class="product-title">D13 — Discrete Halo Tee</h3>
+        <span class="product-price">R400</span>
+    </div>
+
+    <div class="product-actions">
+        <!-- Size Selector Dropdown -->
+        <div class="variant-selector" style="margin-bottom: 10px; width: 100%;">
+            <label for="halo-tee-size" style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 5px;">SIZE:</label>
+            <select id="halo-tee-size" class="size-select" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; background: #fff; cursor: pointer;">
+                <option value="" disabled selected>Select Size</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+            </select>
+        </div>
+
+        <div class="quantity-selector">
+            <button type="button" class="qty-btn qty-minus">−</button>
+            <span class="qty-value">1</span>
+            <button type="button" class="qty-btn qty-plus">+</button>
+        </div>
+
+        <button type="button" class="add-to-cart">Add to Cart</button>
+    </div>
+
+</div>
+
+       <!-- D04 -->
+<div class="product-card">
+
+    <!-- IMAGE GALLERY -->
+    <div class="product-image product-image--gallery">
+
+        <!-- FRONT -->
+        <img src="images/d04-front.webp"
+             alt="D04 Front"
+             class="is-active"
+             loading="lazy">
+
+        <!-- BACK -->
+        <img src="images/d04-back.webp"
+             alt="D04 Back"
+             loading="lazy">
+
+    </div>
+
+    <!-- INFO -->
+<div class="product-info">
+    <h3 class="product-title">D04 — Discrete Initial Tee</h3>
+    <span class="product-price">R400</span>
+</div>
+
+<!-- ACTIONS -->
+<div class="product-actions">
+    <label for="size-d04" class="sr-only">Choose size</label>
+    <select id="size-d04" class="size-select">
+        <option value="" disabled selected>SIZE</option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+        <option value="XXL">XXL</option>
+    </select>
+      <!-- ADD THIS -->
+    <div class="quantity-selector">
+        <button type="button" class="qty-btn qty-minus">−</button>
+        <span class="qty-value">1</span>
+        <button type="button" class="qty-btn qty-plus">+</button>
+    </div>
+    <button type="button" class="add-to-cart">Add to Cart</button>
+</div>
+
+</div>
+
+      <!-- D05 -->
+<div class="product-card">
+
+    <!-- IMAGE GALLERY -->
+    <div class="product-image product-image--gallery">
+
+        <!-- FRONT -->
+        <img src="images/d05-front.webp"
+             alt="D05 Front"
+             class="is-active"
+             loading="lazy">
+
+        <!-- BACK -->
+        <img src="images/d05-back.webp"
+             alt="D05 Back"
+             loading="lazy">
+
+    </div>
+
+    <!-- INFO -->
+<div class="product-info">
+    <h3 class="product-title">D05 — Discrete Petal Code Tee</h3>
+    <span class="product-price">R400</span>
+</div>
+
+<!-- ACTIONS -->
+<div class="product-actions">
+    <label for="size-d05" class="sr-only">Choose size</label>
+    <select id="size-d05" class="size-select">
+        <option value="" disabled selected>SIZE</option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+        <option value="XXL">XXL</option>
+    </select>
+      <!-- ADD THIS -->
+    <div class="quantity-selector">
+        <button type="button" class="qty-btn qty-minus">−</button>
+        <span class="qty-value">1</span>
+        <button type="button" class="qty-btn qty-plus">+</button>
+    </div>
+    <button type="button" class="add-to-cart">Add to Cart</button>
+</div>
+
+</div>
+</div> <!-- closes T-shirts .product-grid (was previously left open) -->
+</section>
+    <!-- ========== TRACKSUITS SECTION ========== -->
+<section class="products-section" id="tracksuits">
+    <div class="section-header">
+        <h3>TRACKSUITS</h3>
+        <a href="tracksuits.html" class="view-all-link">VIEW ALL →</a>
+    </div>
+
+    <div class="product-grid">
+
+    <!-- D06 -->
+<div class="product-card">
+
+  
+ <!-- IMAGE GALLERY -->
+    <div class="product-image product-image--gallery">
+        <img src="images/d06-black-front.webp" alt="D06 Black Front" class="is-active" data-color="black" loading="lazy">
+        <img src="images/d06-black-back.webp"  alt="D06 Black Back"  data-color="black" loading="lazy">
+        <img src="images/d06-blue-front.webp"  alt="D06 Blue Front"  data-color="blue"  loading="lazy">
+        <img src="images/d06-blue-back.webp"   alt="D06 Blue Back"   data-color="blue"  loading="lazy">
+    </div>
+
+    <!-- SWATCHES -->
+    <div class="colour-swatches">
+        <button type="button" class="swatch active" data-color="black"
+            style="background:#111;"
+            title="Black" aria-label="Black"></button>
+        <button type="button" class="swatch" data-color="blue"
+            style="background:#1a3a6b;"
+            title="Blue" aria-label="Blue"></button>
+    </div>
+
+    <!-- INFO -->
+<div class="product-info">
+    <h3 class="product-title">D06 — Discrete Core Tracksuit</h3>
+    <span class="product-price">R850</span>
+</div>
+
+<!-- ACTIONS -->
+<div class="product-actions">
+    <label for="size-d06" class="sr-only">Choose size</label>
+    <select id="size-d06" class="size-select">
+        <option value="" disabled selected>SIZE</option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+        <option value="XXL">XXL</option>
+    </select>
+      <!-- ADD THIS -->
+    <div class="quantity-selector">
+        <button type="button" class="qty-btn qty-minus">−</button>
+        <span class="qty-value">1</span>
+        <button type="button" class="qty-btn qty-plus">+</button>
+    </div>
+    <button type="button" class="add-to-cart">Add to Cart</button>
+</div>
+</div>
+
+        <!-- D07 -->
+<div class="product-card" id="product-d07">
+
+    <!-- IMAGE GALLERY -->
+    <div class="product-image product-image--gallery">
+
+        <!-- FRONT -->
+        <img src="images/d07-front.webp"
+             alt="D07 Front"
+             class="is-active"
+             loading="lazy">
+
+        <!-- BACK -->
+        <img src="images/d07-back.webp"
+             alt="D07 Back"
+             loading="lazy">
+
+    </div>
+
+    <!-- INFO -->
+<div class="product-info">
+    <h3 class="product-title">D07 — Discrete Eastside Tracksuit</h3>
+    <span class="product-price">R1000</span>
+</div>
+
+<!-- ACTIONS -->
+<div class="product-actions">
+    <label for="size-d07" class="sr-only">Choose size</label>
+    <select id="size-d07" class="size-select">
+        <option value="" disabled selected>SIZE</option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+        <option value="XXL">XXL</option>
+    </select>
+      <!-- ADD THIS -->
+    <div class="quantity-selector">
+        <button type="button" class="qty-btn qty-minus">−</button>
+        <span class="qty-value">1</span>
+        <button type="button" class="qty-btn qty-plus">+</button>
+    </div>
+    <button type="button" class="add-to-cart">Add to Cart</button>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- ========== PROMOTIONAL BANNER ==========
+     Add a real discount / end date here when you run one (e.g. "SAVE R50 ON BUNDLES — ENDS SUNDAY"). -->
+<section class="sf-promo" id="promo-banner" aria-label="Bundle offer">
+    <div>
+        <span class="sf-promo-kicker">THE BUNDLE</span>
+        <h3>COMPLETE THE FIT</h3>
+        <p>Pair any tee or tracksuit with a Skull Cap or 5 Panel. Built to be worn together, quietly.</p>
+        <a class="sf-btn" href="accessories.html">SHOP ACCESSORIES →</a>
+    </div>
+    <div class="sf-promo-art" aria-hidden="true">
+        <img src="images/discrete-skull-cap.webp" alt="" loading="lazy">
+        <img src="images/dsc-5panel-pink.webp" alt="" loading="lazy">
+    </div>
+</section>
+
+<!-- ========== ACCESSORIES SECTION ========== -->
+<section class="products-section" id="accessories">
+    <div class="section-header">
+        <h3>ACCESSORIES</h3>
+        <a href="accessories.html" class="view-all-link">VIEW ALL →</a>
+    </div>
+
+    <div class="product-grid">
+
+<!-- D09-->
+       <div class="product-card" id="product-d09">
+    <div class="product-image product-image--gallery">
+        <img src="images/discrete-skull-cap.webp" alt="Discrete Skull Cap Front" class="is-active">
+        <img src="images/discrete-skull-cap-back.webp" alt="Discrete Skull Cap Back" loading="lazy">
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">D09 — Discrete Skull Cap</h3>
+        <span class="product-price">R120</span>
+    </div>
+    <div class="product-actions">
+    <input type="hidden" class="size-select" value="One Size">
+    <div class="quantity-selector">
+        <button type="button" class="qty-btn qty-minus">−</button>
+        <span class="qty-value">1</span>
+        <button type="button" class="qty-btn qty-plus">+</button>
+    </div>
+    <button type="button" class="add-to-cart">Add to Cart</button>
+</div>
+</div>
+
+<!-- D12 — DSC 5 Panel Caps -->
+<div class="product-card" id="product-d12">
+    <div class="product-image product-image--gallery">
+        <img src="images/dsc-5panel-black.webp" alt="DSC 5 Panel Cap Black" class="is-active">
+        <img src="images/dsc-5panel-pink.webp" alt="DSC 5 Panel Cap Pink" loading="lazy">
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">D12 — DSC 5 Panel Caps</h3>
+        <span class="product-price">R200</span>
+    </div>
+    <div class="product-actions">
+        <div class="colour-swatches">
+            <button class="swatch active" data-color="black-white" style="background: repeating-linear-gradient(45deg, #111, #111 2px, #fff 2px, #fff 4px);" title="Black & White Stripe"></button>
+            <button class="swatch" data-color="pink-white" style="background: repeating-linear-gradient(45deg, #E75480, #E75480 2px, #fff 2px, #fff 4px);" title="Pink & White Stripe"></button>
+        </div>
+        <input type="hidden" class="size-select" value="One Size">
+        <div class="quantity-selector">
+            <button type="button" class="qty-btn qty-minus">−</button>
+            <span class="qty-value">1</span>
+            <button type="button" class="qty-btn qty-plus">+</button>
+        </div>
+        <button class="add-to-cart">Add to Cart</button>
+    </div>
+</div>
+
+</div> <!-- closes .product-grid -->
+</section>
+<!-- THAT'S IT — no extra stray closing tag here -->
+
+<!-- ========== TRUST BADGES ========== -->
+<section class="sf-wrap sf-trust" aria-label="Why shop with DISCRETE">
+    <div class="sf-trust-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 6h13v10H1z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+        <strong>FREE SHIPPING</strong>
+        <span>On orders over R1000.</span>
+    </div>
+    <div class="sf-trust-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <strong>SECURE CHECKOUT</strong>
+        <span>Your payment details stay protected.</span>
+    </div>
+    <div class="sf-trust-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>
+        <strong>EASY RETURNS</strong>
+        <span>Returns &amp; exchanges, explained in our policy.</span>
+    </div>
+    <div class="sf-trust-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+        <strong>WHATSAPP SUPPORT</strong>
+        <span>Questions? Message the studio directly.</span>
+    </div>
+</section>
+
+<!-- ========== CUSTOMER REVIEWS ==========
+     IMPORTANT: the three cards below are PLACEHOLDERS. Replace each with a real customer review
+     (and remove the "sf-review--placeholder" class + the flag line) before launch.
+     Do not publish invented reviews. -->
+<section class="sf-wrap" id="reviews" aria-label="Customer reviews">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sf-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol></svg>
+    <div class="section-header">
+        <h3>WHAT THE FAM SAYS</h3>
+    </div>
+    <div class="sf-reviews-grid">
+        <article class="sf-review sf-review--placeholder">
+            <div class="sf-stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#sf-star"/></svg><svg><use href="#sf-star"/></svg><svg><use href="#sf-star"/></svg><svg><use href="#sf-star"/></svg><svg><use href="#sf-star"/></svg></div>
+            <blockquote>Replace this with a real review from a DISCRETE customer.</blockquote>
+            <cite>— CUSTOMER NAME</cite>
+            <span class="sf-review-flag">PLACEHOLDER — REPLACE BEFORE LAUNCH</span>
+        </article>
+        <article class="sf-review sf-review--placeholder">
+            <div class="sf-stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#sf-star"/></svg><svg><use href="#sf-star"/></svg><svg><use href="#sf-star"/></svg><svg><use href="#sf-star"/></svg><svg><use href="#sf-star"/></svg></div>
+            <blockquote>Replace this with a real review from a DISCRETE customer.</blockquote>
+            <cite>— CUSTOMER NAME</cite>
+            <span class="sf-review-flag">PLACEHOLDER — REPLACE BEFORE LAUNCH</span>
+        </article>
+        <article class="sf-review sf-review--placeholder">
+            <div class="sf-stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#sf-star"/></svg><svg><use href="#sf-star"/></svg><svg><use href="#sf-star"/></svg><svg><use href="#sf-star"/></svg><svg><use href="#sf-star"/></svg></div>
+            <blockquote>Replace this with a real review from a DISCRETE customer.</blockquote>
+            <cite>— CUSTOMER NAME</cite>
+            <span class="sf-review-flag">PLACEHOLDER — REPLACE BEFORE LAUNCH</span>
+        </article>
+    </div>
+</section>
+
+
+ <!-- ========== STUDIO PERSPECTIVES ========== -->
+<section class="social-proof-section">
+
+    <div class="studio-intro">
+        <span class="studio-label">STUDIO PERSPECTIVES</span>
+        <h2 class="studio-heading">SEEN IN THE STREETS</h2>
+        <a href="https://www.instagram.com/discrete_clothin?igsh=MXcyNnM3amw1ZTVlOA==" 
+           target="_blank" rel="noopener noreferrer" class="studio-ig-handle">
+            @DISCRETE_CLOTHIN ↗
+        </a>
+    </div>
+
+    <div class="studio-grid">
+
+        <!-- Large left image -->
+        <a href="https://www.instagram.com/p/DGWNf2GuRXn/?igsh=emFtYWQ3cWw4MzZu" 
+           target="_blank" rel="noopener noreferrer" class="studio-tile studio-tile--large">
+           <img src="images/hero1.webp" alt="DISCRETE Campaign Look 01" loading="lazy"> 
+            <div class="studio-tile-overlay">
+                <span class="studio-tile-cta">VIEW LOOK →</span>
+            </div>
+        </a>
+
+        <!-- Right column — two stacked -->
+        <div class="studio-col">
+
+            <a href="https://www.instagram.com/discrete_clothin?igsh=MXcyNnM3amw1ZTVlOA==" 
+               target="_blank" rel="noopener noreferrer" class="studio-tile">
+                <img src="images/hero2.webp" alt="DISCRETE Campaign Look 02" loading="lazy">
+                <div class="studio-tile-overlay">
+                    <span class="studio-tile-cta">VIEW LOOK →</span>
+                </div>
+            </a>
+
+            <a href="https://www.instagram.com/discrete_clothin?igsh=MXcyNnM3amw1ZTVlOA==" 
+               target="_blank" rel="noopener noreferrer" class="studio-tile">
+              <img src="images/hero3.webp" alt="DISCRETE Campaign Look 03" loading="lazy">
+                <div class="studio-tile-overlay">
+                    <span class="studio-tile-cta">VIEW LOOK →</span>
+                </div>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========== STUDIO & EVENTS (target for the #stores store-locator link) ========== -->
+<section class="sf-wrap sf-studio" id="stores">
+    <div class="section-header" style="justify-content:center;">
+        <h3>STUDIO &amp; EVENTS</h3>
+    </div>
+    <p>Pop-ups, drops and events are announced first on Instagram and through the newsletter. Follow along, or message the studio to ask where we'll be next.</p>
+    <div class="sf-studio-actions">
+        <a class="sf-btn" href="https://www.instagram.com/discrete_clothin?igsh=MXcyNnM3amw1ZTVlOA==" target="_blank" rel="noopener noreferrer">FOLLOW ON INSTAGRAM ↗</a>
+        <a class="sf-btn" href="https://wa.me/27699478580?text=Hi%20DISCRETE%20Studio%2C%20where%20can%20I%20find%20you%3F" target="_blank" rel="noopener noreferrer">MESSAGE ON WHATSAPP ↗</a>
+    </div>
+</section>
+
+    <!-- ========== NEWSLETTER / PROMO SECTION ========== -->
+ <div class="promo-section">
+    <div class="promo-links">
+        <a href="#stores">EVENTS</a>
+        <span>|</span>
+        <a href="#">COLLABS</a>
+        <span>|</span>
+        <a href="#">PROMOS</a>
+    </div>
+
+    <div class="promo-brand-text">
+        DISCRETE
+    </div>
+
+    <p class="sf-incentive">GET 10% OFF YOUR FIRST ORDER<small>JOIN THE LIST FOR DROPS, EVENTS &amp; YOUR WELCOME CODE</small></p>
+
+    <div class="promo-form">
+        <form id="newsletter-form" style="width: 100%;">
+            <div class="signup-input-group">
+                <input type="email" id="newsletter-email" placeholder="E-MAIL" class="promo-input" required>
+                <button type="submit" class="promo-btn">JOIN THE DISCRETE FAM</button>
+            </div>
+        </form>
+        
+        <!-- Success message sits quietly inside the same container until triggered -->
+        <div id="newsletter-success-msg" class="success-message-block" style="display: none; text-align: center; width: 100%;">
+            <span>THANKS FOR SIGNING UP. WELCOME TO THE STUDIO. YOUR 10% CODE IS ON ITS WAY.</span>
+        </div>
+    </div>
+
+    <div class="promo-help">
+        <span>HI. NEED ANY HELP? </span>
+        <a href="mailto:discreteclothing24@gmail.com" style="color: inherit; font-weight: 700; text-decoration: underline; margin-left: 5px;">EMAIL THE STUDIO</a>
+    </div>
+</div>
+    <!-- HIGH-END FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h4>DISCRETE</h4>
+                <p>The art of being seen without being loud. Premium streetwear tailored for the modern youth.</p>
+            </div>
+            <div class="footer-links">
+                <h5>Collections</h5>
+                <ul>
+                    <li><a href="new-arrivals.html">New Arrivals</a></li>
+                    <li><a href="t-shirts.html">T-Shirts</a></li>
+                    <li><a href="tracksuits.html">Tracksuits</a></li>
+                </ul>
+            </div>
+<div class="footer-links">
+    <h5>Assistance</h5>
+    <ul>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="track-order.html">Track Order</a></li>
+        <li><a href="shipping.html">Shipping Details</a></li>
+        <li><a href="shipping.html#returns">Returns &amp; Exchanges</a></li>
+        <li><a href="sizing-guide.html">Sizing Guide</a></li>
+        <li><a href="mailto:discreteclothing24@gmail.com">Contact Us</a></li>
+    </ul>
+</div>
+<div class="footer-links">
+    <h5>Company</h5>
+    <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="#stores">Studio &amp; Events</a></li>
+        <li><a href="blog.html">The Journal</a></li>
+    </ul>
+</div>
+<div class="footer-links">
+    <h5>Community</h5>
+    <ul>
+        <li><a href="https://www.instagram.com/discrete_clothin?igsh=MXcyNnM3amw1ZTVlOA==" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="#">Tiktok</a></li>
+        <li><a href="#" target="_blank" rel="noopener noreferrer">Facebook</a></li> <!-- TODO: set real Facebook (and TikTok) URLs -->
+        <li><a href="#">The Club</a></li>
+    </ul>
+</div>
+
+        </div> <!-- closes .footer-grid (was previously left open) -->
+
+        <div class="sf-footer-extra">
+            <div class="sf-payments" aria-label="Accepted payment methods">
+                <span class="sf-pay-label">WE ACCEPT</span>
+                <span class="sf-pay sf-pay-visa">VISA</span>
+                <span class="sf-pay"><svg viewBox="0 0 24 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#eb001b"/><circle cx="16" cy="8" r="7" fill="#f79e1b" fill-opacity=".9"/></svg>MASTERCARD</span>
+                <span class="sf-pay">PAYFAST</span>
+                <span class="sf-pay">PAYPAL</span>
+            </div>
+            <nav class="sf-legal" aria-label="Legal">
+                <a href="terms.html">Terms &amp; Conditions</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="refund-policy.html">Refund &amp; Cancellation Policy</a>
+                <button type="button" id="sfCookieSettingsBtn">Cookie Settings</button>
+            </nav>
+        </div>
+
+        <div class="footer-bottom">
+    <div>© 2026 DISCRETE STUDIO. All Rights Reserved.</div>
+    <div>Designed for the Loud Minority, Built by the Silent Majority.</div>
+    <div style="font-size:11px;color:#555;margin-top:6px;">Website designed by Boipelo Mothibi</div>
+    <a href="admin.html" style="color:transparent;font-size:10px;user-select:none;" tabindex="-1">.</a>
+</div>
+    </footer>
+<!-- CART MODAL OVERLAY -->
+<div class="cart-overlay" id="cartOverlay">
+    <div class="cart-modal">
+        <div class="cart-modal-header">
+            <h4>YOUR CART</h4>
+            <button class="cart-close-btn" id="closeCartBtn">&times;</button>
+        </div>
+
+        <div class="cart-items-container" id="cartItemsContainer">
+            <!-- Items will be dynamically inserted here -->
+            <p class="empty-cart-message">Your cart is empty.</p>
+        </div>
+
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">R0</span>
+            </div>
+            <button class="checkout-btn" onclick="window.location.href='checkout.html'">CHECKOUT</button>
+        </div>
+    </div>
+</div>
+<a href="https://wa.me/27699478580?text=Hi%20DISCRETE%20Studio%2C%20I'm%20inquiring%20about%20an%20item..." 
+   class="whatsapp-float" 
+   target="_blank" 
+   rel="noopener noreferrer" 
+   aria-label="Chat with DISCRETE on WhatsApp">
+    <svg viewBox="0 0 24 24" class="whatsapp-icon">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.455 5.703 1.456h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+</a>
+<button type="button" id="backToTop" class="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" class="arrow-icon">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+    </svg>
+</button>
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <button class="search-close-btn" id="searchCloseBtn" aria-label="Close search">&times;</button>
+    <div class="search-container">
+        <div class="search-input-wrapper">
+            <svg class="search-icon-field" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.602 10.602Z"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="SEARCH THE STUDIO..." autocomplete="off" spellcheck="false">
+            <button class="search-clear-btn" id="searchClearBtn" aria-label="Clear">✕</button>
+        </div>
+        <div id="searchResults" class="search-results"></div>
+        <p class="search-hint">PRESS <kbd>ESC</kbd> TO CLOSE</p>
+    </div>
+</div>
+
+<!-- ACCOUNT QUICK MENU -->
+<div class="sf-account-dropdown" id="sfAccountDropdown" role="menu" aria-label="Account">
+    <a href="account.html#login" role="menuitem">Log In</a>
+    <a href="account.html#register" role="menuitem">Register</a>
+    <a href="account.html" role="menuitem">My Account</a>
+</div>
+
+<!-- WISHLIST DRAWER -->
+<div class="sf-wish-overlay" id="wishlist" aria-hidden="true">
+    <aside class="sf-wish-panel" role="dialog" aria-label="Your wishlist">
+        <div class="sf-wish-head">
+            <h4>YOUR WISHLIST</h4>
+            <button type="button" class="sf-wish-close" id="sfWishClose" aria-label="Close wishlist">&times;</button>
+        </div>
+        <div class="sf-wish-list" id="sfWishList"></div>
+        <div class="sf-wish-foot">SAVED ON THIS DEVICE</div>
+    </aside>
+</div>
+
+<!-- COOKIE CONSENT -->
+<div class="sf-cookie" id="sfCookieBanner" role="dialog" aria-label="Cookie consent" hidden>
+    <p>We use cookies to keep the studio running and to understand how the site is used. Choose what you're happy with. <a href="privacy.html">Privacy Policy</a></p>
+    <div class="sf-cookie-actions">
+        <button type="button" id="sfCookieReject">Reject non-essential</button>
+        <button type="button" id="sfCookieSettings">Settings</button>
+        <button type="button" id="sfCookieAccept" class="primary">Accept all</button>
+    </div>
+</div>
+
+<div class="sf-cookie-modal" id="sfCookieModal" aria-hidden="true">
+    <div class="sf-cookie-panel" role="dialog" aria-modal="true" aria-label="Cookie settings">
+        <h4>COOKIE SETTINGS</h4>
+        <p>Pick which cookies DISCRETE may use. You can change this any time from the footer.</p>
+        <div class="sf-cookie-row">
+            <div><strong>ESSENTIAL</strong><span>Cart, checkout and security. Always on.</span></div>
+            <input type="checkbox" checked disabled aria-label="Essential cookies (always on)">
+        </div>
+        <div class="sf-cookie-row">
+            <div><strong>ANALYTICS</strong><span>Helps us understand which pages and products people use.</span></div>
+            <input type="checkbox" id="sfCookieAnalytics" aria-label="Analytics cookies">
+        </div>
+        <div class="sf-cookie-row">
+            <div><strong>MARKETING</strong><span>Used to show relevant offers on other platforms.</span></div>
+            <input type="checkbox" id="sfCookieMarketing" aria-label="Marketing cookies">
+        </div>
+        <div class="sf-cookie-panel-actions">
+            <button type="button" class="sf-cbtn" id="sfCookieSave">Save choices</button>
+            <button type="button" class="sf-cbtn primary" id="sfCookieAcceptAll">Accept all</button>
+        </div>
+    </div>
+</div>
+
+ <script src="js/scripts.js" defer></script>
+ <script id="storefront-additions-js">
+/* =====================================================================
+   STOREFRONT ADDITIONS — account dropdown, wishlist, cookie consent.
+   Self-contained; does not depend on or modify js/scripts.js.
+   ===================================================================== */
+(function () {
+    'use strict';
+
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var store = {
+        get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+        set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage blocked: stay in-memory */ } }
+    };
+
+    /* ---------------- ACCOUNT DROPDOWN ---------------- */
+    var accLink = $('.nav-meta a[href="account.html"]');
+    var accMenu = $('#sfAccountDropdown');
+    function closeAcc() { if (accMenu) accMenu.classList.remove('open'); }
+
+    if (accLink && accMenu) {
+        accLink.setAttribute('aria-haspopup', 'true');
+        accLink.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (accMenu.classList.contains('open')) { closeAcc(); return; }
+            var r = accLink.getBoundingClientRect();
+            accMenu.style.top = (r.bottom + 10) + 'px';
+            accMenu.style.right = Math.max(8, document.documentElement.clientWidth - r.right) + 'px';
+            accMenu.classList.add('open');
+        });
+        document.addEventListener('click', function (e) {
+            if (!accMenu.contains(e.target) && !accLink.contains(e.target)) closeAcc();
+        });
+        window.addEventListener('scroll', closeAcc, { passive: true });
     }
-    for (const n of entry.nominees) {
-      const li = el("li", n);
-      if (HOST) li.append(button("Winner", () => { if (!li.dataset.sure) { li.dataset.sure = 1; li.lastChild.textContent = "Tap again to confirm"; return; } entry.winner = n; update(); }));
-      ul.append(li);
-    }
-    if (!entry.nominees.length) ul.append(el("li", "Nominees coming soon"));
-    if (HOST) {
-      const t = el("textarea");
-      t.rows = 5; t.placeholder = "One nominee per line"; t.value = entry.nominees.join("\n");
-      ul.append(t, button("Save nominees", () => { entry.nominees = t.value.split("\n").map(n => n.trim()).filter(Boolean); update(); }));
-    }
-  }
-}
-render();
 
-if (HOST) list.before(button("Download data.js to publish", () => {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["const DATA = " + JSON.stringify(data, null, 2) + ";\n"], {type:"text/javascript"}));
-  a.download = "data.js";
-  document.body.append(a); a.click(); a.remove();
-}));
-</script>
+    /* ---------------- WISHLIST ---------------- */
+    var WKEY = 'discrete_wishlist';
+    var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>';
+    var wish = [];
+    try { wish = JSON.parse(store.get(WKEY) || '[]'); if (!Array.isArray(wish)) wish = []; } catch (e) { wish = []; }
+
+    var products = {};
+    $$('.product-card').forEach(function (card, i) {
+        var t = $('.product-title', card);
+        var title = t ? t.textContent.trim() : 'Product';
+        var m = title.match(/^(D\d+)/i);
+        var pid = m ? m[1].toUpperCase() : 'ITEM' + (i + 1);
+        var priceEl = $('.product-price', card);
+        var img = $('.product-image img', card);
+
+        if (!card.id) card.id = 'product-' + pid.toLowerCase();
+        products[pid] = {
+            id: pid,
+            title: title,
+            price: priceEl ? priceEl.textContent.trim() : '',
+            img: img ? img.getAttribute('src') : '',
+            card: card
+        };
+
+        if (window.getComputedStyle(card).position === 'static') card.style.position = 'relative';
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sf-wish-btn';
+        b.setAttribute('data-pid', pid);
+        b.innerHTML = HEART;
+        b.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleWish(pid);
+        });
+        card.appendChild(b);
+    });
+
+    var wishOverlay = $('#wishlist');
+    var wishList = $('#sfWishList');
+    var wishBadge = $('#sfWishBadge');
+    var wishLink = $('a[href="#wishlist"]');
+
+    function toggleWish(pid) {
+        var i = wish.indexOf(pid);
+        if (i === -1) wish.push(pid); else wish.splice(i, 1);
+        store.set(WKEY, JSON.stringify(wish));
+        syncWish();
+    }
+
+    function renderWishList() {
+        if (!wishList) return;
+        wishList.textContent = '';
+        var shown = wish.filter(function (pid) { return products[pid]; });
+        if (!shown.length) {
+            var p = document.createElement('p');
+            p.className = 'sf-wish-empty';
+            p.textContent = 'Nothing saved yet. Tap the heart on any piece to save it for later.';
+            wishList.appendChild(p);
+            return;
+        }
+        shown.forEach(function (pid) {
+            var item = products[pid];
+            var row = document.createElement('div');
+            row.className = 'sf-wish-row';
+
+            var im = document.createElement('img');
+            im.src = item.img;
+            im.alt = item.title;
+
+            var info = document.createElement('div');
+            info.className = 'sf-wish-info';
+            var a = document.createElement('a');
+            a.href = '#' + item.card.id;
+            a.textContent = item.title;
+            a.addEventListener('click', closeWish);
+            var pr = document.createElement('span');
+            pr.textContent = item.price;
+            info.appendChild(a);
+            info.appendChild(pr);
+
+            var rm = document.createElement('button');
+            rm.type = 'button';
+            rm.className = 'sf-wish-remove';
+            rm.setAttribute('aria-label', 'Remove ' + item.title + ' from wishlist');
+            rm.textContent = '\u00d7';
+            rm.addEventListener('click', function () { toggleWish(pid); });
+
+            row.appendChild(im);
+            row.appendChild(info);
+            row.appendChild(rm);
+            wishList.appendChild(row);
+        });
+    }
+
+    function syncWish() {
+        $$('.sf-wish-btn').forEach(function (b) {
+            var on = wish.indexOf(b.getAttribute('data-pid')) !== -1;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            b.setAttribute('aria-label', on ? 'Remove from wishlist' : 'Add to wishlist');
+        });
+        if (wishBadge) {
+            var n = wish.filter(function (pid) { return products[pid]; }).length;
+            wishBadge.textContent = n ? String(n) : '';
+        }
+        renderWishList();
+    }
+
+    function openWish() {
+        if (!wishOverlay) return;
+        wishOverlay.classList.add('open');
+        wishOverlay.setAttribute('aria-hidden', 'false');
+    }
+    function closeWish() {
+        if (!wishOverlay) return;
+        wishOverlay.classList.remove('open');
+        wishOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    if (wishLink) wishLink.addEventListener('click', function (e) { e.preventDefault(); openWish(); });
+    if (wishOverlay) {
+        wishOverlay.addEventListener('click', function (e) { if (e.target === wishOverlay) closeWish(); });
+        var wc = $('#sfWishClose');
+        if (wc) wc.addEventListener('click', closeWish);
+    }
+    syncWish();
+
+    /* ---------------- COOKIE CONSENT ---------------- */
+    var CKEY = 'discrete_cookie_consent';
+    var banner = $('#sfCookieBanner');
+    var modal = $('#sfCookieModal');
+    var optAnalytics = $('#sfCookieAnalytics');
+    var optMarketing = $('#sfCookieMarketing');
+
+    function readConsent() {
+        try { return JSON.parse(store.get(CKEY)); } catch (e) { return null; }
+    }
+    function saveConsent(analytics, marketing) {
+        var c = { essential: true, analytics: !!analytics, marketing: !!marketing, savedAt: new Date().toISOString() };
+        store.set(CKEY, JSON.stringify(c));
+        /* Other scripts (analytics, pixels) can listen for this event before loading. */
+        document.dispatchEvent(new CustomEvent('cookieconsent', { detail: c }));
+        if (banner) banner.hidden = true;
+        closeCookieModal();
+    }
+    function openCookieModal() {
+        if (!modal) return;
+        var c = readConsent() || {};
+        if (optAnalytics) optAnalytics.checked = !!c.analytics;
+        if (optMarketing) optMarketing.checked = !!c.marketing;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+    }
+    function closeCookieModal() {
+        if (!modal) return;
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+    }
+
+    var existing = readConsent();
+    if (banner && !existing) {
+        /* wait for the page loader to finish before interrupting */
+        setTimeout(function () { banner.hidden = false; }, 1800);
+    } else if (existing) {
+        document.dispatchEvent(new CustomEvent('cookieconsent', { detail: existing }));
+    }
+
+    function on(id, fn) { var el = $(id); if (el) el.addEventListener('click', fn); }
+    on('#sfCookieAccept', function () { saveConsent(true, true); });
+    on('#sfCookieReject', function () { saveConsent(false, false); });
+    on('#sfCookieSettings', function () { openCookieModal(); });
+    on('#sfCookieSettingsBtn', function () { openCookieModal(); });
+    on('#sfCookieSave', function () { saveConsent(optAnalytics && optAnalytics.checked, optMarketing && optMarketing.checked); });
+    on('#sfCookieAcceptAll', function () { saveConsent(true, true); });
+    if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeCookieModal(); });
+
+    /* ---------------- ESC closes everything ---------------- */
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        closeAcc();
+        closeWish();
+        closeCookieModal();
+    });
+})();
+
+ </script>
 </body>
-</html>
+</html> 
