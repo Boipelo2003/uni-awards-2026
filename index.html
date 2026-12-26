@@ -35,10 +35,9 @@ input{display:block;width:100%;margin-top:10px;background:#000;color:#fff;border
 <header>
   <h1>UNI<br>Awards<br>2026</h1>
   <p>A thank you from boipelo.uni to the people who showed up and supported the journey. 27 December 2026.</p>
-  <a class="btn" href="?host" style="text-align:center;text-decoration:none">Add nominees</a>
 </header>
 <main id="list"></main>
-<footer>Hosted by boipelo.uni. <a href="?host" style="color:inherit">Add nominees</a></footer>
+<footer>Hosted by boipelo.uni</footer>
 
 <script src="data.js"></script>
 <script>
@@ -131,7 +130,6 @@ function render(openTitle) {
 }
 render();
 
-if (HOST) document.querySelector("header a.btn").remove();
 if (HOST) list.before(button("Download data.js to publish", () => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["const DATA = " + JSON.stringify(data, null, 2) + ";\n"], {type:"text/javascript"}));
