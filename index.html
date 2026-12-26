@@ -28,6 +28,7 @@ li.win{color:var(--gold);font-weight:800}
 li.win::before{content:"★ "}
 footer{color:var(--muted);padding-bottom:48px}
 button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input{display:block;width:100%;margin-top:10px;background:#000;color:#fff;border:1px solid #fff;border-radius:8px;padding:12px;font:inherit}
 </style>
 </head>
 <body>
@@ -119,9 +120,12 @@ function render(openTitle) {
     }
     if (!entry.nominees.length) ul.append(el("li", "Nominees coming soon"));
     if (HOST) {
-      const t = el("textarea");
-      t.rows = 5; t.placeholder = "One nominee per line"; t.value = entry.nominees.join("\n");
-      ul.append(t, button("Save nominees", () => { entry.nominees = t.value.split("\n").map(n => n.trim()).filter(Boolean); update(); }));
+      const boxes = [0,1,2,3,4].map(i => {
+        const t = el("input");
+        t.placeholder = "Nominee " + (i + 1); t.value = entry.nominees[i] || "";
+        return t;
+      });
+      ul.append(...boxes, button("Save nominees", () => { entry.nominees = boxes.map(t => t.value.trim()).filter(Boolean); update(); }));
     }
   }
 }
