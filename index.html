@@ -38,6 +38,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset
 <main id="list"></main>
 <footer>Hosted by boipelo.uni</footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="data.js"></script>
 <script>
 // ===== EDIT HERE =====
@@ -52,7 +53,7 @@ const categories = [
 ];
 // =====================
 
-async function certificate(name, award) {
+async function draw(name, award) {
   const font = "'Bricolage Grotesque', sans-serif";
   try { await Promise.all([document.fonts.load("800 100px " + font), document.fonts.load("500 50px " + font)]); } catch (e) {}
   const cv = document.createElement("canvas");
@@ -80,10 +81,13 @@ async function certificate(name, award) {
   line(award, 1010, 85, 800);
   line("Hosted by boipelo.uni", 1190, 45, 500);
   line("27 December 2026", 1260, 38, 500);
-  const a = document.createElement("a");
-  a.href = cv.toDataURL("image/png");
-  a.download = "UNI Awards 2026 - " + award + " - " + name + ".png";
-  document.body.append(a); a.click(); a.remove();
+  return cv;
+}
+async function certificate(name, award) {
+  const cv = await draw(name, award);
+  const pdf = new jspdf.jsPDF({orientation:"landscape", unit:"mm", format:"a4"});
+  pdf.addImage(cv.toDataURL("image/jpeg", 0.95), "JPEG", 0, 0, 297, 210);
+  pdf.save("UNI Awards 2026 - " + award + " - " + name + ".pdf");
 }
 const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text || ""; return e; };
 const HOST = new URLSearchParams(location.search).has("host");
@@ -106,6 +110,10 @@ function render(openTitle) {
     if (entry.winner) {
       const li = el("li", entry.winner);
       li.className = "win";
+      draw(entry.winner, c.title).then(cv => {
+        cv.style.cssText = "display:block;width:100%;margin-top:12px;border-radius:6px";
+        li.querySelector("button").before(cv);
+      });
       li.append(button("Download certificate", () => certificate(entry.winner, c.title)));
       if (HOST) li.append(button("Undo winner", () => { entry.winner = ""; update(); }));
       ul.append(li);
