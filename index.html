@@ -28,7 +28,6 @@ li.win{color:var(--gold);font-weight:800}
 li.win::before{content:"★ "}
 footer{color:var(--muted);padding-bottom:48px}
 button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
-input{display:block;width:100%;margin-top:10px;background:#000;color:#fff;border:1px solid #fff;border-radius:8px;padding:12px;font:inherit}
 </style>
 </head>
 <body>
@@ -99,7 +98,7 @@ function render(openTitle) {
   for (const c of categories) {
     const entry = data[c.title] || (data[c.title] = {nominees:[], winner:""});
     const d = el("details"), s = el("summary"), box = el("div"), ul = el("ul");
-    d.open = HOST || Boolean(entry.winner);
+    d.open = true;
     box.append(el("h2", c.title), el("span", entry.winner ? "Winner" : c.about));
     s.append(box); d.append(s, ul); list.append(d);
     const update = () => { save(); render(c.title); };
@@ -118,14 +117,6 @@ function render(openTitle) {
       ul.append(li);
     }
     if (!entry.nominees.length) ul.append(el("li", "Nominees coming soon"));
-    if (HOST) {
-      const boxes = [0,1,2,3,4].map(i => {
-        const t = el("input");
-        t.placeholder = "Nominee " + (i + 1); t.value = entry.nominees[i] || "";
-        return t;
-      });
-      ul.append(...boxes, button("Save nominees", () => { entry.nominees = boxes.map(t => t.value.trim()).filter(Boolean); update(); }));
-    }
   }
 }
 render();
