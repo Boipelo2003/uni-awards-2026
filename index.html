@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNI Awards 2026 | boipelo.uni</title>
+<meta name="description" content="UNI Awards 2026: celebrating the people who support boipelo.uni.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--card:#000;--gold:#fff;--text:#fff;--muted:#bbb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.5}
+main,header,footer{max-width:720px;margin:auto;padding:24px 20px}
+header{padding-top:64px}
+h1{font-size:clamp(3.5rem,17vw,8rem);line-height:.9;font-weight:800;color:var(--gold)}
+header p{margin-top:20px;font-size:1.15rem;max-width:30rem}
+.btn{display:block;margin-top:10px;border:0;cursor:pointer;font:800 1rem inherit;font-family:inherit;background:var(--gold);color:var(--bg);padding:12px 22px;border-radius:40px;font-weight:800;text-decoration:none}
+details{background:var(--card);margin-bottom:12px;border:1px solid #fff;border-radius:14px;border-left:8px solid var(--gold)}
+summary{cursor:pointer;padding:20px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:2rem;color:var(--gold)}
+details[open] summary::after{content:"−"}
+h2{font-size:1.4rem}
+summary span{display:block;color:var(--muted);font-size:.95rem}
+ul{list-style:none;padding:0 20px 20px}
+li{padding:12px 0;border-top:1px solid #ffffff22;font-size:1.15rem}
+li.win{color:var(--gold);font-weight:800}
+li.win::before{content:"★ "}
+footer{color:var(--muted);padding-bottom:48px}
+button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>UNI<br>Awards<br>2026</h1>
+  <p>A thank you from boipelo.uni to the people who showed up and supported the journey. 27 December 2026.</p>
+</header>
+<main id="list"></main>
+<footer>Hosted by boipelo.uni</footer>
+
+<script src="data.js"></script>
+<script>
+// ===== EDIT HERE =====
+const categories = [
+  {title:"Supporter of the Year", about:"The biggest supporter of 2026"},
+  {title:"Day One Award", about:"Here from the very beginning"},
+  {title:"Loyal Viewer", about:"Watches every upload"},
+  {title:"Top Commenter", about:"Always in the comments"},
+  {title:"Hype Person", about:"Shares and promotes the channel"},
+  {title:"Newcomer of the Year", about:"New this year and already showing love"},
+  {title:"Motivator Award", about:"Kept us going when it got tough"}
+];
+// =====================
+
+async function certificate(name, award) {
+  const font = "'Bricolage Grotesque', sans-serif";
+  try { await Promise.all([document.fonts.load("800 100px " + font), document.fonts.load("500 50px " + font)]); } catch (e) {}
+  const cv = document.createElement("canvas");
+  cv.width = 2000; cv.height = 1414;
+  const x = cv.getContext("2d");
+  x.fillStyle = "#000"; x.fillRect(0, 0, 2000, 1414);
+  x.strokeStyle = "#fff";
+  x.lineWidth = 12; x.strokeRect(50, 50, 1900, 1314);
+  x.lineWidth = 3; x.strokeRect(80, 80, 1840, 1254);
+  x.fillStyle = "#fff"; x.textAlign = "center";
+  for (const [cx, cy] of [[80,80],[1920,80],[80,1334],[1920,1334]]) x.fillRect(cx - 22, cy - 22, 44, 44);
+  x.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 ? 18 : 42, t = -Math.PI / 2 + i * Math.PI / 5;
+    x.lineTo(1000 + r * Math.cos(t), 140 + r * Math.sin(t));
+  }
+  x.fill();
+  const line = (text, y, size, weight) => { x.font = weight + " " + size + "px " + font; x.fillText(text, 1000, y, 1700); };
+  line("UNI Awards 2026", 290, 130, 800);
+  line("Certificate of Achievement", 390, 55, 500);
+  line("Proudly presented to", 540, 45, 500);
+  line(name, 730, 150, 800);
+  x.fillRect(500, 780, 1000, 4);
+  line("Winner of", 900, 45, 500);
+  line(award, 1010, 85, 800);
+  line("Hosted by boipelo.uni", 1190, 45, 500);
+  line("27 December 2026", 1260, 38, 500);
+  const a = document.createElement("a");
+  a.href = cv.toDataURL("image/png");
+  a.download = "UNI Awards 2026 - " + award + " - " + name + ".png";
+  document.body.append(a); a.click(); a.remove();
+}
+const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text || ""; return e; };
+const HOST = new URLSearchParams(location.search).has("host");
+let data = typeof DATA === "object" ? DATA : {};
+if (HOST) try { data = JSON.parse(localStorage.getItem("uni")) || data; } catch (e) {}
+const save = () => { try { localStorage.setItem("uni", JSON.stringify(data)); } catch (e) {} };
+const list = document.getElementById("list");
+const button = (text, action) => { const b = el("button", text); b.className = "btn"; b.onclick = action; return b; };
+
+function render(openTitle) {
+  list.textContent = "";
+  for (const c of categories) {
+    const entry = data[c.title] || (data[c.title] = {nominees:[], winner:""});
+    const d = el("details"), s = el("summary"), box = el("div"), ul = el("ul");
+    d.open = c.title === openTitle || Boolean(entry.winner);
+    box.append(el("h2", c.title), el("span", entry.winner ? "Winner" : c.about));
+    s.append(box); d.append(s, ul); list.append(d);
+    const update = () => { save(); render(c.title); };
+
+    if (entry.winner) {
+      const li = el("li", entry.winner);
+      li.className = "win";
+      li.append(button("Download certificate", () => certificate(entry.winner, c.title)));
+      if (HOST) li.append(button("Undo winner", () => { entry.winner = ""; update(); }));
+      ul.append(li);
+      continue;
+    }
+    for (const n of entry.nominees) {
+      const li = el("li", n);
+      if (HOST) li.append(button("Winner", () => { if (!li.dataset.sure) { li.dataset.sure = 1; li.lastChild.textContent = "Tap again to confirm"; return; } entry.winner = n; update(); }));
+      ul.append(li);
+    }
+    if (!entry.nominees.length) ul.append(el("li", "Nominees coming soon"));
+    if (HOST) {
+      const t = el("textarea");
+      t.rows = 5; t.placeholder = "One nominee per line"; t.value = entry.nominees.join("\n");
+      ul.append(t, button("Save nominees", () => { entry.nominees = t.value.split("\n").map(n => n.trim()).filter(Boolean); update(); }));
+    }
+  }
+}
+render();
+
+if (HOST) list.before(button("Download data.js to publish", () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["const DATA = " + JSON.stringify(data, null, 2) + ";\n"], {type:"text/javascript"}));
+  a.download = "data.js";
+  document.body.append(a); a.click(); a.remove();
+}));
+</script>
+</body>
+</html>
