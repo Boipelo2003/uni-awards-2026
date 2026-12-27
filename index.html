@@ -28,6 +28,12 @@ li.win{color:var(--gold);font-weight:800}
 li.win::before{content:"★ "}
 footer{color:var(--muted);padding-bottom:48px}
 button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#reveal{position:fixed;inset:0;z-index:9;background:#000;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;overflow:hidden;cursor:pointer}
+#reveal p{font-size:1.6rem}
+#reveal strong{font-size:clamp(6rem,30vw,14rem);line-height:1.1;overflow-wrap:anywhere}
+#reveal strong.name{font-size:clamp(2.5rem,9vw,6rem)}
+#reveal i{position:absolute;top:-20px;width:9px;height:16px;background:#fff;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 </style>
 </head>
 <body>
@@ -99,6 +105,26 @@ const save = () => { try { localStorage.setItem("uni", JSON.stringify(data)); } 
 const list = document.getElementById("list");
 const button = (text, action) => { const b = el("button", text); b.className = "btn"; b.onclick = action; return b; };
 
+function reveal(name, award) {
+  const o = el("div"); o.id = "reveal";
+  const top = el("p", award), big = el("strong", "3"), hint = el("p", "And the winner is...");
+  o.append(top, big, hint);
+  o.onclick = () => o.remove();
+  document.body.append(o);
+  let n = 3;
+  const t = setInterval(() => {
+    if (--n > 0) { big.textContent = n; return; }
+    clearInterval(t);
+    big.textContent = name; big.className = "name";
+    hint.textContent = "Tap to continue";
+    for (let i = 0; i < 80; i++) {
+      const c = el("i");
+      c.style.cssText = `left:${Math.random() * 100}%;animation-delay:${Math.random()}s`;
+      o.append(c);
+    }
+  }, 1000);
+}
+
 function render(openTitle) {
   list.textContent = "";
   for (const c of categories) {
@@ -123,7 +149,7 @@ function render(openTitle) {
     }
     for (const n of entry.nominees) {
       const li = el("li", n);
-      if (HOST) li.append(button("Winner", () => { if (!li.dataset.sure) { li.dataset.sure = 1; li.lastChild.textContent = "Tap again to confirm"; return; } entry.winner = n; update(); }));
+      if (HOST) li.append(button("Winner", () => { if (!li.dataset.sure) { li.dataset.sure = 1; li.lastChild.textContent = "Tap again to confirm"; return; } entry.winner = n; update(); reveal(n, c.title); }));
       ul.append(li);
     }
     if (!entry.nominees.length) ul.append(el("li", "Nominees coming soon"));
@@ -131,12 +157,13 @@ function render(openTitle) {
 }
 render();
 
-if (HOST) list.before(button("Download data.js to publish", () => {
+if (HOST) addEventListener("keydown", e => {
+  if (e.key.toLowerCase() !== "p" || e.ctrlKey || e.metaKey) return;
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["const DATA = " + JSON.stringify(data, null, 2) + ";\n"], {type:"text/javascript"}));
   a.download = "data.js";
   document.body.append(a); a.click(); a.remove();
-}));
+});
 </script>
 </body>
 </html>
