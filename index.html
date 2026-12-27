@@ -70,11 +70,12 @@ async function draw(name, award) {
   const cv = document.createElement("canvas");
   cv.width = 2000; cv.height = 1414;
   const x = cv.getContext("2d");
+  const ink = award === "Gold Award" ? "#d4af37" : "#fff";
   x.fillStyle = "#000"; x.fillRect(0, 0, 2000, 1414);
-  x.strokeStyle = "#fff";
+  x.strokeStyle = ink;
   x.lineWidth = 12; x.strokeRect(50, 50, 1900, 1314);
   x.lineWidth = 3; x.strokeRect(80, 80, 1840, 1254);
-  x.fillStyle = "#fff"; x.textAlign = "center";
+  x.fillStyle = ink; x.textAlign = "center";
   for (const [cx, cy] of [[80,80],[1920,80],[80,1334],[1920,1334]]) x.fillRect(cx - 22, cy - 22, 44, 44);
   x.beginPath();
   for (let i = 0; i < 10; i++) {
@@ -151,11 +152,27 @@ function startShow() {
   let i = -1, step = "intro", next;
   const screen = (...parts) => { stage.textContent = ""; stage.append(...parts); };
   const exit = () => { removeEventListener("keydown", keys); if (document.fullscreenElement) document.exitFullscreen(); stage.remove(); render(); };
+  let gold = false;
+  const surprise = () => {
+    step = "reveal"; next = null;
+    const name = atob("SHVnbw==");
+    data["Gold Award"] = {nominees:[name], winner:name}; save();
+    reveal(name, "Gold Award", async () => {
+      step = "certificate"; gold = true; next = title;
+      screen(await draw(name, "Gold Award"));
+    });
+    document.getElementById("reveal").style.color = "#d4af37";
+  };
   const title = () => {
     i++;
+    if (i === order.length && !gold) {
+      i--; step = "title"; next = surprise;
+      screen(el("h2", "One more thing..."));
+      return;
+    }
     if (i === order.length) {
       next = exit;
-      screen(el("h2", "Congratulations!"), ...order.map(a => el("p", a + ": " + ((data[a] || {}).winner || "-"))));
+      screen(el("h2", "Congratulations!"), ...[...order, "Gold Award"].map(a => el("p", a + ": " + ((data[a] || {}).winner || "-"))));
       return;
     }
     next = nominees;
@@ -196,7 +213,7 @@ function startShow() {
 
 function render(openTitle) {
   list.textContent = "";
-  for (const c of categories) {
+  for (const c of data["Gold Award"] && data["Gold Award"].winner ? [...categories, {title:"Gold Award"}] : categories) {
     const entry = data[c.title] || (data[c.title] = {nominees:[], winner:""});
     const d = el("details"), s = el("summary"), box = el("div"), ul = el("ul");
     d.open = true;
