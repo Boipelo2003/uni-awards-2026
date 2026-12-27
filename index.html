@@ -40,7 +40,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="data.js"></script>
-<script>
+<script type="module">
 // ===== EDIT HERE =====
 const categories = [
   {title:"Supporter of the Year", about:"The biggest supporter of 2026"},
@@ -90,7 +90,9 @@ async function certificate(name, award) {
   pdf.save("UNI Awards 2026 - " + award + " - " + name + ".pdf");
 }
 const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text || ""; return e; };
-const HOST = new URLSearchParams(location.search).has("host");
+const KEY = "85b613a0a5494dfb461bfeba0e13654dc9bfe1238595a593024cfbc54c59ffe6"; // hash of your passcode
+const sha = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, "0")).join("");
+const HOST = new URLSearchParams(location.search).has("host") && await sha(prompt("Host passcode") || "") === KEY;
 let data = typeof DATA === "object" ? DATA : {};
 if (HOST) try { data = JSON.parse(localStorage.getItem("uni")) || data; } catch (e) {}
 const save = () => { try { localStorage.setItem("uni", JSON.stringify(data)); } catch (e) {} };
