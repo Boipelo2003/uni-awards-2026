@@ -34,6 +34,11 @@ button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset
 #reveal strong.name{font-size:clamp(2.5rem,9vw,6rem)}
 #reveal i{position:absolute;top:-20px;width:9px;height:16px;background:#fff;animation:fall 3s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#show{position:fixed;inset:0;z-index:8;background:#000;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:3vh 4vw;cursor:pointer;overflow:auto}
+#show h2{font-size:8vw;line-height:1.05;margin:2vh 0}
+#show h3{font-size:6vh;margin:1vh 0}
+#show p{font-size:3.5vh}
+#show canvas{max-width:92vw;max-height:88vh}
 </style>
 </head>
 <body>
@@ -105,16 +110,29 @@ const save = () => { try { localStorage.setItem("uni", JSON.stringify(data)); } 
 const list = document.getElementById("list");
 const button = (text, action) => { const b = el("button", text); b.className = "btn"; b.onclick = action; return b; };
 
-function reveal(name, award) {
+let audio;
+function beep(freq, len, vol) {
+  audio = audio || new AudioContext();
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = "triangle"; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol, audio.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + len);
+  o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + len);
+}
+function reveal(name, award, done) {
   const o = el("div"); o.id = "reveal";
   const top = el("p", award), big = el("strong", "3"), hint = el("p", "And the winner is...");
   o.append(top, big, hint);
-  o.onclick = () => o.remove();
+  let ready = false;
+  o.onclick = () => { if (!ready) return; o.remove(); if (done) done(); };
+  const drum = setInterval(() => beep(90, 0.08, 0.4), 90);
   document.body.append(o);
   let n = 3;
   const t = setInterval(() => {
     if (--n > 0) { big.textContent = n; return; }
-    clearInterval(t);
+    clearInterval(t); clearInterval(drum);
+    ready = true;
+    [523, 659, 784, 1047].forEach(f => beep(f, 1.8, 0.15));
     big.textContent = name; big.className = "name";
     hint.textContent = "Tap to continue";
     for (let i = 0; i < 80; i++) {
@@ -123,6 +141,57 @@ function reveal(name, award) {
       o.append(c);
     }
   }, 1000);
+}
+
+function startShow() {
+  const order = ["Newcomer of the Year", "Hype Person", "Top Commenter", "Loyal Viewer", "Motivator Award", "Day One Award", "Supporter of the Year"];
+  const stage = el("div"); stage.id = "show";
+  document.body.append(stage);
+  if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+  let i = -1, step = "intro", next;
+  const screen = (...parts) => { stage.textContent = ""; stage.append(...parts); };
+  const exit = () => { removeEventListener("keydown", keys); if (document.fullscreenElement) document.exitFullscreen(); stage.remove(); render(); };
+  const title = () => {
+    i++;
+    if (i === order.length) {
+      next = exit;
+      screen(el("h2", "Congratulations!"), ...order.map(a => el("p", a + ": " + ((data[a] || {}).winner || "-"))));
+      return;
+    }
+    next = nominees;
+    step = "title";
+    screen(el("p", "Award " + (i + 1) + " of " + order.length), el("h2", order[i]), el("p", categories.find(c => c.title === order[i]).about));
+  };
+  const nominees = () => {
+    step = "pick"; const chosen = data[order[i]].winner; next = chosen ? () => pick(chosen) : null;
+    const names = data[order[i]].nominees.map(n => {
+      const p = el("h3", n);
+      p.onclick = e => { e.stopPropagation(); pick(n); };
+      return p;
+    });
+    screen(el("p", order[i]), el("p", "The nominees are..."), ...names);
+  };
+  const pick = name => {
+    if (step !== "pick") return;
+    step = "reveal"; next = null;
+    data[order[i]].winner = name; save();
+    reveal(name, order[i], async () => {
+      step = "certificate"; next = title;
+      screen(await draw(name, order[i]));
+    });
+  };
+  const keys = e => {
+    if (e.key === "Escape") return exit();
+    const overlay = document.getElementById("reveal");
+    if (e.key === " " || e.key === "ArrowRight") {
+      e.preventDefault();
+      if (overlay) overlay.click(); else if (next) next();
+    } else if (step === "pick" && data[order[i]].nominees[e.key - 1]) pick(data[order[i]].nominees[e.key - 1]);
+  };
+  addEventListener("keydown", keys);
+  stage.onclick = () => { if (next) next(); };
+  next = title;
+  screen(el("p", "boipelo.uni presents"), el("h2", "UNI Awards 2026"));
 }
 
 function render(openTitle) {
@@ -149,13 +218,17 @@ function render(openTitle) {
     }
     for (const n of entry.nominees) {
       const li = el("li", n);
-      if (HOST) li.append(button("Winner", () => { if (!li.dataset.sure) { li.dataset.sure = 1; li.lastChild.textContent = "Tap again to confirm"; return; } entry.winner = n; update(); reveal(n, c.title); }));
+      if (HOST) li.append(button("Winner", () => { if (!li.dataset.sure) { li.dataset.sure = 1; li.lastChild.textContent = "Tap again to confirm"; return; } entry.winner = n; update(); }));
       ul.append(li);
     }
     if (!entry.nominees.length) ul.append(el("li", "Nominees coming soon"));
   }
 }
 render();
+if (HOST) list.before(
+  button("Start the show", e => { e.target.blur(); startShow(); }),
+  button("Clear all winners", () => { if (confirm("Clear all winners?")) { Object.values(data).forEach(x => x.winner = ""); save(); render(); } })
+);
 
 if (HOST) addEventListener("keydown", e => {
   if (e.key.toLowerCase() !== "p" || e.ctrlKey || e.metaKey) return;
